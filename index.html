@@ -232,6 +232,22 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 @media(hover:hover){.home-cards .m:hover{background-size:106%!important}.tile{transition:transform .5s}.tile:hover{transform:scale(1.015)}}
 @media(min-width:900px){.studio-sub{margin-left:var(--gut)}.stage{height:620px;margin:0 var(--gut)}.studio{padding-bottom:40px}.stage-ui{left:28px;right:28px;bottom:26px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1,.hero .sub,.hero .go,.hero .since{animation:none}.home-cards .m,.steps img{transition:none;transform:none;background-size:cover}.stage-load span{animation:none}}
+
+.show{position:relative;background:#0e1011}
+.sp{position:sticky;top:0;height:100svh;margin:0;overflow:hidden;background:#0e1011}
+.sp img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;animation:pan 16s ease-in-out infinite alternate}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.7))}
+.sp figcaption{position:absolute;left:26px;right:26px;bottom:110px;z-index:1;color:#fff}
+.sp figcaption span{display:block;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#d8c39a;margin-bottom:8px}
+.sp figcaption b{display:block;font-weight:300;font-size:30px;line-height:1.12;max-width:16em}
+@media(min-width:900px){.sp img{width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-in-out infinite alternate}.sp figcaption{left:var(--gut);bottom:64px}.sp figcaption b{font-size:46px}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.sp img{animation:none;width:100%;object-fit:cover}}
+.stage{background:radial-gradient(90% 70% at 50% 30%,#3b3f43,#1a1c1e 62%,#0c0d0e)!important}
+.stage-poster{display:none}.stage-load{color:#9aa0a3}.stage-load span{background:linear-gradient(90deg,#d8c39a 0 30%,#3b3f43 30%);background-size:200% 100%}
+.seg{background:rgba(255,255,255,.1)!important}.seg button{color:#e9e5de}.seg button.on{background:#f6f3ee;color:#16191b}.wbtn{background:#d8c39a!important;color:#16191b!important}
+.stage-tag{color:#d8c39a}
 </style></head><body>
 <div id="app">
 <div class="pv">PREVIEW ONLY. Not the live website. Nothing you type is sent.</div>
@@ -252,6 +268,7 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 <figure><img src="img/step-water.jpg" alt="A WaterCar running on the water"><figcaption><i>03</i><b>Take to the water.</b>On plane in under 10 seconds.</figcaption></figure>
 </div>
 <a class="more" href="https://www.watercar.com/specs/" target="_blank">Full specifications &rsaquo;</a>
+<div class="show" role="region" aria-label="WaterCar photos"><figure class="sp"><img src="img/full-1.webp" alt="Blue WaterCar Signature cruising on Lake Tahoe with two people aboard" loading="lazy" decoding="async"><figcaption><span>Signature</span><b>Seats six. Made for a long day on the lake.</b></figcaption></figure><figure class="sp"><img src="img/full-2.webp" alt="WaterCar Adventure driving out of the water onto a Lake Tahoe beach" loading="lazy" decoding="async"><figcaption><span>Adventure</span><b>Drive it off the beach and keep going.</b></figcaption></figure><figure class="sp"><img src="img/full-3.webp" alt="Couple walking from an orange WaterCar parked at a hotel entrance at night" loading="lazy" decoding="async"><figcaption><span>On the road</span><b>Street legal. Drive it to dinner.</b></figcaption></figure><figure class="sp"><img src="img/full-4.webp" alt="Green WaterCar Adventure parked at the marsh edge with two hunters and a retriever at sunset" loading="lazy" decoding="async"><figcaption><span>Adventure</span><b>Duck blind to open water. No trailer.</b></figcaption></figure><figure class="sp"><img src="img/full-5.webp" alt="Orange WaterCar running fast across open water with two people aboard" loading="lazy" decoding="async"><figcaption><span>On the water</span><b>35 mph. On plane in under 10 seconds.</b></figcaption></figure></div>
 <div class="studio" id="studio" role="region" aria-labelledby="studio-h"><span class="eyebrow">In 3D</span><h2 id="studio-h">Wheels down. Wheels up.</h2>
 <p class="studio-sub">Drag to turn it around. Tap the button to see the wheels lift for the water.</p>
 <div class="stage" id="stage"><img class="stage-poster" src="img/c-slate.jpg" alt="" aria-hidden="true"><div class="stage-load" id="stageload"><span></span>Loading the 3D boat</div>
@@ -426,18 +443,26 @@ document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});})();
 const stage=document.getElementById('stage');let started=false;
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go().catch(e=>{document.getElementById('stageload').lastChild.textContent='3D view could not load';console.error(e)})}},{rootMargin:'600px 0px'});io.observe(stage);
 async function go(){
-const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');const {Reflector}=await import('three/addons/objects/Reflector.js');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;r.localClippingEnabled=true;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputColorSpace=THREE.SRGBColorSpace;r.localClippingEnabled=true;
 stage.prepend(r.domElement);
-const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
-const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,9,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});key.shadow.radius=6;scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0xd9d0bf,.6));
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=!rm;ctl.autoRotateSpeed=.9;ctl.minPolarAngle=.9;ctl.maxPolarAngle=1.42;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(30,1,.1,200);
+// Showroom lights: a soft key from above front, a warm fill, and a cool rim behind so the hull edge reads against the dark backdrop.
+const key=new THREE.SpotLight(0xffffff,420,40,.55,.6,1.6);key.position.set(4,10,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=8;scene.add(key,key.target);
+const fill=new THREE.DirectionalLight(0xffe9cc,.7);fill.position.set(-8,4,3);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xcfe3ff,2.2);rim.position.set(-3,5,-9);scene.add(rim);
+// Polished showroom floor: a real reflection under a dark tinted coat, plus a soft contact shadow.
+const refl=new Reflector(new THREE.CircleGeometry(30,64),{textureWidth:Math.min(1024,innerWidth),textureHeight:Math.min(1024,innerWidth),color:0x8a8f94});refl.rotation.x=-Math.PI/2;scene.add(refl);
+const coat=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshBasicMaterial({color:0x121416,transparent:true,opacity:.8}));coat.rotation.x=-Math.PI/2;coat.position.y=.002;scene.add(coat);
+const sh=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.ShadowMaterial({opacity:.55}));sh.rotation.x=-Math.PI/2;sh.position.y=.004;sh.receiveShadow=true;scene.add(sh);
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=!rm;ctl.autoRotateSpeed=.7;ctl.minPolarAngle=1.0;ctl.maxPolarAngle=1.45;
 r.domElement.style.touchAction='pan-y';
-const rig=new THREE.Group();scene.add(rig);let boat=null,wheels=[],up=false,wk=0,cache={};
-function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const far=w<600?15.5:11.5;cam.position.setFromSphericalCoords(far,1.2,Math.atan2(cam.position.x||1,cam.position.z||1));cam.updateProjectionMatrix()}
+const rig=new THREE.Group();scene.add(rig);let boat=null,wheels=[],up=false,wk=0,cache={},fitR=4,fitY=1;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
+ const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect),d=fitR/Math.sin(Math.min(vf,hf))*(w<600?1.02:.92);
+ const dir=cam.position.clone().sub(ctl.target);if(dir.lengthSq()<1e-6)dir.set(1,.35,1);dir.setLength(d);ctl.target.set(0,fitY,0);cam.position.copy(ctl.target).add(dir);cam.updateProjectionMatrix()}
 async function load(name){if(cache[name])return cache[name];
  const j=await (await fetch('3d/'+name+'-model.json')).json();const raw=atob(j.buffers[0].uri.split(',')[1]);delete j.buffers[0].uri;const bin=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bin[i]=raw.charCodeAt(i);
  const js=new TextEncoder().encode(JSON.stringify(j)),jp=(4-js.length%4)%4,bp=(4-bin.length%4)%4,len=12+8+js.length+jp+8+bin.length+bp,glb=new Uint8Array(len),dv=new DataView(glb.buffer);
@@ -446,13 +471,29 @@ async function load(name){if(cache[name])return cache[name];
  const g=await new Promise((ok,bad)=>new GLTFLoader().setDRACOLoader(draco).parse(glb.buffer,'',ok,bad));const b=g.scene;
  const junk=[];b.traverse(m=>{if(m.isMesh&&(/^(Plane017|DoorCutter|Cutter\d*)$/.test(m.name)||[].concat(m.material).every(x=>!x.name)))junk.push(m)});junk.forEach(m=>m.removeFromParent());
  const hb=()=>{b.updateMatrixWorld(true);const x=new THREE.Box3();b.traverse(m=>{if(m.isMesh&&[].concat(m.material).some(q=>q.name==='WC_Hull'))x.expandByObject(m)});return x};
+ // True size: both hulls are 20 feet (6.10 m) long.
  let hs=hb().getSize(new THREE.Vector3());b.scale.multiplyScalar(6.096/Math.max(hs.x,hs.z));let bx=hb(),c=bx.getCenter(new THREE.Vector3());b.position.x-=c.x;b.position.z-=c.z;bx=new THREE.Box3().setFromObject(b);b.position.y-=bx.min.y;
- b.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;[].concat(m.material).forEach(q=>{if(q.name==='Tire'){q.color.set('#1c1c1c');q.roughness=.95}if(q.name==='WC_Hull'||q.name==='WC_Interior'){q.roughness=.55;q.metalness=0}if(q.name==='WC_Hull'){q.color.set(name==='signature'?'#a3161d':'#1b302a');q.roughness=.42}})});
- const corners={};b.updateMatrixWorld(true);b.traverse(m=>{if(!/^WCWheel/.test(m.name)||/^WCWheel/.test(m.parent&&m.parent.name||''))return;const t=m.name.replace(/^WCWheel_?/,'');const k=t.slice(0,2);(corners[k]=corners[k]||[]).push(m)});
- const ws=[];for(const parts of Object.values(corners)){const x=new THREE.Box3();parts.forEach(q=>x.expandByObject(q));const h=new THREE.Group();h.position.copy(b.worldToLocal(x.getCenter(new THREE.Vector3())));b.add(h);b.updateMatrixWorld(true);parts.forEach(q=>h.attach(q));ws.push({h,y0:h.position.y,rise:(x.max.y-x.min.y)*.62/b.scale.y})}
- return cache[name]={b,ws}}
-async function show(name){document.getElementById('stageload').style.display='';const m=await load(name);if(boat)rig.remove(boat);boat=m.b;wheels=m.ws;rig.add(boat);document.getElementById('stageload').style.display='none';stage.querySelector('.stage-poster').style.display='none'}
-size();addEventListener('resize',size);cam.position.set(9,4,9);size();ctl.target.set(0,.9,0);
+ // Satin gelcoat hull with a light clearcoat, soft vinyl seats, dark rubber and bright stainless, as on the real boats.
+ const conv=new Map(),phys=(m,x)=>{if(conv.has(m))return conv.get(m);const q=new THREE.MeshPhysicalMaterial();THREE.MeshStandardMaterial.prototype.copy.call(q,m);q.name=m.name;Object.assign(q,x);conv.set(m,q);return q};
+ const fix=m=>{const n=m.name||'';
+  if(n==='WC_Hull')return phys(m,{color:new THREE.Color(name==='signature'?'#9c1a1f':'#2d3b2c'),roughness:.38,metalness:0,clearcoat:.6,clearcoatRoughness:.18});
+  if(n==='WC_Interior')return phys(m,{color:new THREE.Color('#e9e6df'),roughness:.6,metalness:0,clearcoat:.15});
+  if(n==='WC_SeatMain'||n==='WC_SeatInsert')return phys(m,{color:new THREE.Color(n==='WC_SeatMain'?'#ece8e0':'#3a3836'),roughness:.55,sheen:.4,sheenRoughness:.5});
+  if(n==='Tire'){m.color.set('#161616');m.roughness=.92;m.metalness=0}
+  if(/^(Steel 2|Black Metal)/.test(n)){m.metalness=1;m.roughness=Math.min(m.roughness,.3)}
+  if(/^Gum/.test(n)){m.color.set('#1e2022');m.roughness=.85}
+  return m};
+ b.traverse(m=>{if(!m.isMesh)return;m.material=Array.isArray(m.material)?m.material.map(fix):fix(m.material);m.castShadow=true;m.receiveShadow=true});
+ // Wheels lift for water mode; the front ones sit under the bow seats, so anything above the cockpit floor is clipped away.
+ let fy=1e3;b.traverse(m=>{if(m.isMesh&&m.name==='Floor')fy=new THREE.Box3().setFromObject(m).max.y-.03});const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),fy);
+ const corners={};b.updateMatrixWorld(true);b.traverse(m=>{if(!/^WCWheel/.test(m.name)||/^WCWheel/.test(m.parent&&m.parent.name||''))return;const k=m.name.replace(/^WCWheel_?/,'').slice(0,2);(corners[k]=corners[k]||[]).push(m)});
+ const ws=[];for(const [k,parts] of Object.entries(corners)){const x=new THREE.Box3();parts.forEach(q=>x.expandByObject(q));const h=new THREE.Group();h.position.copy(b.worldToLocal(x.getCenter(new THREE.Vector3())));b.add(h);b.updateMatrixWorld(true);parts.forEach(q=>h.attach(q));
+  if(k[0]==='F'&&fy<1e3)parts.forEach(q=>q.traverse(z=>{if(!z.isMesh)return;const cl=mm=>{const cc=mm.clone();cc.clippingPlanes=[clip];cc.clipShadows=true;return cc};z.material=Array.isArray(z.material)?z.material.map(cl):cl(z.material)}));
+  ws.push({h,y0:h.position.y,rise:(x.max.y-x.min.y)*.68/b.scale.y})}
+ const sp=new THREE.Box3().setFromObject(b).getBoundingSphere(new THREE.Sphere());
+ return cache[name]={b,ws,R:sp.radius,Y:sp.center.y*.8}}
+async function show(name){document.getElementById('stageload').style.display='';const m=await load(name);if(boat)rig.remove(boat);boat=m.b;wheels=m.ws;fitR=m.R;fitY=m.Y;rig.add(boat);size();document.getElementById('stageload').style.display='none'}
+cam.position.set(7,3.2,7.5);addEventListener('resize',size);
 await show('signature');
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(stage);
 document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-pressed',x===bt)});show(bt.dataset.m).then(()=>{wheels.forEach(w=>w.h.position.y=w.y0+(up?w.rise:0))})}));
