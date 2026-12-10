@@ -248,6 +248,7 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 .stage-poster{display:none}.stage-load{color:#9aa0a3}.stage-load span{background:linear-gradient(90deg,#d8c39a 0 30%,#3b3f43 30%);background-size:200% 100%}
 .seg{background:rgba(255,255,255,.1)!important}.seg button{color:#e9e5de}.seg button.on{background:#f6f3ee;color:#16191b}.wbtn{background:#d8c39a!important;color:#16191b!important}
 .stage-tag{color:#d8c39a}
+.draghint{position:absolute;right:18px;top:16px;z-index:2;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9aa0a3;transition:opacity .5s}
 </style></head><body>
 <div id="app">
 <div class="pv">PREVIEW ONLY. Not the live website. Nothing you type is sent.</div>
@@ -273,7 +274,7 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 <p class="studio-sub">Drag to turn it around. Tap the button to see the wheels lift for the water.</p>
 <div class="stage" id="stage"><img class="stage-poster" src="img/c-slate.jpg" alt="" aria-hidden="true"><div class="stage-load" id="stageload"><span></span>Loading the 3D boat</div>
 <div class="stage-ui"><div class="seg" role="group" aria-label="Model"><button type="button" class="on" data-m="signature" aria-pressed="true">Signature</button><button type="button" data-m="adventure" aria-pressed="false">Adventure</button></div>
-<button type="button" class="wbtn" id="wbtn" aria-pressed="false">Wheels up</button></div><div class="stage-tag" id="stagetag">On the road</div></div></div>
+<button type="button" class="wbtn" id="wbtn" aria-pressed="false">Wheels up</button></div><div class="stage-tag" id="stagetag">On the road</div><div class="draghint" id="draghint" aria-hidden="true">Drag to spin</div></div></div>
 <span class="eyebrow" id="models-h">The lineup</span><h2>What will you do with it?</h2>
 <div class="cards home-cards"></div>
 <form class="lead" id="homelead"><b>Not sure which one?</b><p>We email you all three with prices. No obligation.</p><label for="homeemail" class="flabel">Email address</label><input id="homeemail" type="email" required placeholder="you@example.com" autocomplete="email"><button class="go" style="margin:4px 0 0">Send me the guide</button></form>
@@ -497,7 +498,10 @@ cam.position.set(7,3.2,7.5);addEventListener('resize',size);
 await show('signature');
 let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(stage);
 document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-pressed',x===bt)});show(bt.dataset.m).then(()=>{wheels.forEach(w=>w.h.position.y=w.y0+(up?w.rise:0))})}));
-const wb=document.getElementById('wbtn'),tag=document.getElementById('stagetag');wb.addEventListener('click',()=>{up=!up;wb.textContent=up?'Wheels down':'Wheels up';wb.setAttribute('aria-pressed',up);tag.textContent=up?'Ready for the water':'On the road'});
+const wb=document.getElementById('wbtn'),tag=document.getElementById('stagetag');let touched=false;const setUp=v=>{up=v;wb.textContent=up?'Wheels down':'Wheels up';wb.setAttribute('aria-pressed',up);tag.textContent=up?'Ready for the water':'On the road'};wb.addEventListener('click',()=>{touched=true;setUp(!up)});
+// Show the wheels lifting once on its own the first time the boat is in view, so nobody has to find the button.
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();setTimeout(()=>{if(!touched)setUp(true)},1400);setTimeout(()=>{if(!touched)setUp(false)},4600)},{threshold:.6}).observe(stage);
+r.domElement.addEventListener('pointerdown',()=>{touched=true;const h=document.getElementById('draghint');if(h)h.style.opacity=0},{once:true});
 (function loop(){requestAnimationFrame(loop);if(!vis||!boat)return;const tgt=up?1:0;wk+=(tgt-wk)*(rm?1:.06);wheels.forEach(w=>w.h.position.y=w.y0+w.rise*wk);ctl.update();r.render(scene,cam)})();
 }
 </script></body></html>
