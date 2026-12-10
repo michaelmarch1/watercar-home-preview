@@ -205,6 +205,11 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 #main{background:#f6f3ee}
 }
 @media(prefers-reduced-motion:reduce){video{animation:none}}
+
+.since{display:block;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d8c7a3;margin-bottom:10px}
+.stats.strip{margin:0;padding:22px 26px 6px;border-bottom:1px solid #e2ddd3}.stats.strip b.sl{font-size:19px;line-height:1.15;padding-top:9px;min-height:32px;white-space:nowrap}
+.flabel{display:block;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a7aeb0;margin:0 0 2px}
+@media(min-width:900px){.stats.strip{max-width:none;margin:0;padding:34px var(--gut) 30px}.stats.strip b.sl{font-size:40px;padding-top:12px;min-height:64px}#homelead .flabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.since{font-size:13px;margin-bottom:18px}}
 </style></head><body>
 <div id="app">
 <div class="pv">PREVIEW ONLY. Not the live website. Nothing you type is sent.</div>
@@ -215,19 +220,19 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 
 <section data-s="home">
 <div class="hero" id="hero" style="cursor:pointer"><video muted autoplay loop playsinline poster="img/poster-land.jpg" src="img/home-land.mp4"></video>
-<div class="over"><h1>The boat you can drive home.</h1><div class="sub">A street legal boat with retractable wheels. Drive it from your garage straight onto the water. No trailer. No marina.</div>
+<div class="over"><span class="since">Building since 1999</span><h1>The boat you can drive home.</h1><div class="sub">A street legal boat with retractable wheels. Drive it from your garage straight onto the water. No trailer. No marina.</div>
 <a class="go" href="#home" data-jump="models-h">See the three models</a></div><button type="button" class="pausebtn" id="pausebtn" aria-label="Pause video">Pause video</button></div>
+<div class="stats strip"><div><b>35</b>mph on water</div><div><b>6</b>Coast Guard capacity</div><div><b class="sl">Street legal</b>Drive it home</div></div>
 <span class="eyebrow">How it works</span><h2>The garage becomes your marina.</h2>
 <div class="steps">
-<figure><img src="img/step-road.jpg" alt="A WaterCar driving on a road with passengers"><figcaption><i>01</i><b>Drive it from home.</b>Electric on the road.</figcaption></figure>
-<figure><img src="img/step-ramp.jpg" alt="A WaterCar driving down a ramp into the water"><figcaption><i>02</i><b>Down the ramp.</b>No trailer to back in.</figcaption></figure>
-<figure><img src="img/step-water.jpg" alt="A WaterCar running on the water"><figcaption><i>03</i><b>Wheels up. Boating.</b>On plane in under 10 seconds.</figcaption></figure>
+<figure><img src="img/step-road.jpg" alt="A WaterCar driving on a road with passengers"><figcaption><i>01</i><b>Drive to the ramp.</b>Street legal and electric, straight from your garage.</figcaption></figure>
+<figure><img src="img/step-ramp.jpg" alt="A WaterCar driving down a ramp into the water"><figcaption><i>02</i><b>Retract the wheels.</b>Down the ramp and wheels up. No trailer to back in.</figcaption></figure>
+<figure><img src="img/step-water.jpg" alt="A WaterCar running on the water"><figcaption><i>03</i><b>Take to the water.</b>On plane in under 10 seconds.</figcaption></figure>
 </div>
-<div class="stats"><div><b>35</b>mph on water</div><div><b>6</b>Coast Guard capacity</div><div><b>1999</b>Building since</div></div>
 <a class="more" href="https://www.watercar.com/specs/" target="_blank">Full specifications &rsaquo;</a>
 <span class="eyebrow" id="models-h">The lineup</span><h2>What will you do with it?</h2>
 <div class="cards home-cards"></div>
-<form class="lead" id="homelead"><b>Not sure which one?</b><p>We email you all three with prices. No obligation.</p><input type="email" required placeholder="Email" aria-label="Email" autocomplete="email"><button class="go" style="margin:4px 0 0">Email me all three</button></form>
+<form class="lead" id="homelead"><b>Not sure which one?</b><p>We email you all three with prices. No obligation.</p><label for="homeemail" class="flabel">Email address</label><input id="homeemail" type="email" required placeholder="you@example.com" autocomplete="email"><button class="go" style="margin:4px 0 0">Send me the guide</button></form>
 <div class="dark"><span class="eyebrow">Owners</span><h2>Life on the water.</h2><div id="owners" class="swipe"></div>
 <a class="more" href="https://www.watercar.com/stories/" target="_blank">Owner stories &rsaquo;</a></div>
 <div class="tiles"><a class="tile" href="#forsale" style="background-image:url(img/c-slate.jpg)"><b>WaterCars for sale &rsaquo;</b><span>New models, ready to order.</span></a>
