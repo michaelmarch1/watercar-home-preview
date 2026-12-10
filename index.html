@@ -234,14 +234,14 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1,.hero .sub,.hero .go,.hero .since{animation:none}.home-cards .m,.steps img{transition:none;transform:none;background-size:cover}.stage-load span{animation:none}}
 
 .show{position:relative;background:#0e1011}
-.sp{position:sticky;top:0;height:100svh;margin:0;overflow:hidden;background:#0e1011}
+.sp{position:relative;height:66svh;min-height:420px;margin:0;overflow:hidden;background:#0e1011}
 .sp img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;animation:pan 16s ease-in-out infinite alternate}
-@keyframes pan{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+@keyframes pan{from{transform:translateX(calc((-100% + 100vw)*.2))}to{transform:translateX(calc((-100% + 100vw)*.8))}}
 .sp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.7))}
-.sp figcaption{position:absolute;left:26px;right:26px;bottom:110px;z-index:1;color:#fff}
+.sp figcaption{position:absolute;left:26px;right:26px;bottom:26px;z-index:1;color:#fff}
 .sp figcaption span{display:block;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#d8c39a;margin-bottom:8px}
-.sp figcaption b{display:block;font-weight:300;font-size:30px;line-height:1.12;max-width:16em}
-@media(min-width:900px){.sp img{width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-in-out infinite alternate}.sp figcaption{left:var(--gut);bottom:64px}.sp figcaption b{font-size:46px}}
+.sp figcaption b{display:block;font-weight:300;font-size:27px;line-height:1.12;max-width:16em}
+@media(min-width:900px){.sp{position:sticky;top:0;height:100svh}.sp img{width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-in-out infinite alternate}.sp figcaption{left:var(--gut);bottom:64px}.sp figcaption b{font-size:46px}}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.sp img{animation:none;width:100%;object-fit:cover}}
 .stage{background:radial-gradient(90% 70% at 50% 30%,#3b3f43,#1a1c1e 62%,#0c0d0e)!important}
@@ -445,9 +445,9 @@ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){starte
 async function go(){
 const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');const {Reflector}=await import('three/addons/objects/Reflector.js');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputColorSpace=THREE.SRGBColorSpace;r.localClippingEnabled=true;
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;r.outputColorSpace=THREE.SRGBColorSpace;r.localClippingEnabled=true;
 stage.prepend(r.domElement);
-const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1b1d1f);scene.fog=new THREE.Fog(0x1b1d1f,14,34);scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
 const cam=new THREE.PerspectiveCamera(30,1,.1,200);
 // Showroom lights: a soft key from above front, a warm fill, and a cool rim behind so the hull edge reads against the dark backdrop.
 const key=new THREE.SpotLight(0xffffff,420,40,.55,.6,1.6);key.position.set(4,10,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=8;scene.add(key,key.target);
@@ -461,7 +461,7 @@ const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan
 r.domElement.style.touchAction='pan-y';
 const rig=new THREE.Group();scene.add(rig);let boat=null,wheels=[],up=false,wk=0,cache={},fitR=4,fitY=1;
 function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
- const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect),d=fitR/Math.sin(Math.min(vf,hf))*(w<600?1.02:.92);
+ const vf=THREE.MathUtils.degToRad(cam.fov/2),hf=Math.atan(Math.tan(vf)*cam.aspect),d=fitR/Math.sin(Math.min(vf,hf))*(w<600?.84:.78);
  const dir=cam.position.clone().sub(ctl.target);if(dir.lengthSq()<1e-6)dir.set(1,.35,1);dir.setLength(d);ctl.target.set(0,fitY,0);cam.position.copy(ctl.target).add(dir);cam.updateProjectionMatrix()}
 async function load(name){if(cache[name])return cache[name];
  const j=await (await fetch('3d/'+name+'-model.json')).json();const raw=atob(j.buffers[0].uri.split(',')[1]);delete j.buffers[0].uri;const bin=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bin[i]=raw.charCodeAt(i);
