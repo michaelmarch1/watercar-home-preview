@@ -210,6 +210,28 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 .stats.strip{margin:0;padding:22px 26px 6px;border-bottom:1px solid #e2ddd3}.stats.strip b.sl{font-size:19px;line-height:1.15;padding-top:9px;min-height:32px;white-space:nowrap}
 .flabel{display:block;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a7aeb0;margin:0 0 2px}
 @media(min-width:900px){.stats.strip{max-width:none;margin:0;padding:34px var(--gut) 30px}.stats.strip b.sl{font-size:40px;padding-top:12px;min-height:64px}#homelead .flabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.since{font-size:13px;margin-bottom:18px}}
+
+.studio{padding:10px 0 20px}.studio-sub{margin:-4px 26px 16px;font-weight:300;color:#4d5558;font-size:16px;line-height:1.45}
+.stage{position:relative;height:440px;margin:0 0 0;background:radial-gradient(120% 80% at 50% 35%,#fbf9f5,#e6dfd2 70%,#d9d0bf);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.stage-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1)}
+.stage-load{position:absolute;left:0;right:0;top:46%;text-align:center;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6b7275}
+.stage-load span{display:block;width:120px;height:2px;margin:0 auto 12px;background:linear-gradient(90deg,#16191b 0 30%,#d6cfc3 30%);background-size:200% 100%;animation:ld 1.1s linear infinite}@keyframes ld{to{background-position:-100% 0}}
+.stage-ui{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:10px;z-index:2}
+.seg{display:flex;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.seg button,.wbtn{min-height:44px;padding:0 14px;border:0;background:none;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#16191b;cursor:pointer}
+.seg button.on{background:#16191b;color:#f6f3ee}.wbtn{background:#16191b;color:#f6f3ee;padding:0 18px}
+.stage-tag{position:absolute;left:18px;top:16px;z-index:2;font:500 11px 'Barlow Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a744d;transition:opacity .4s}
+/* motion */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+.hero h1,.hero .sub,.hero .go,.hero .since{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}.hero .since{animation-delay:.1s}.hero h1{animation-delay:.2s}.hero .sub{animation-delay:.45s}.hero .go{animation-delay:.65s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.home-cards .m{background-size:112%;transition:background-size 1.6s cubic-bezier(.2,.7,.2,1)}.home-cards .m.in{background-size:100%}
+.steps img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.steps figure.in img{transform:none}
+@media(hover:hover){.home-cards .m:hover{background-size:106%!important}.tile{transition:transform .5s}.tile:hover{transform:scale(1.015)}}
+@media(min-width:900px){.studio-sub{margin-left:var(--gut)}.stage{height:620px;margin:0 var(--gut)}.studio{padding-bottom:40px}.stage-ui{left:28px;right:28px;bottom:26px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1,.hero .sub,.hero .go,.hero .since{animation:none}.home-cards .m,.steps img{transition:none;transform:none;background-size:cover}.stage-load span{animation:none}}
 </style></head><body>
 <div id="app">
 <div class="pv">PREVIEW ONLY. Not the live website. Nothing you type is sent.</div>
@@ -230,6 +252,11 @@ section[data-s]:not([data-s=home]){max-width:980px;margin:0 auto;padding-bottom:
 <figure><img src="img/step-water.jpg" alt="A WaterCar running on the water"><figcaption><i>03</i><b>Take to the water.</b>On plane in under 10 seconds.</figcaption></figure>
 </div>
 <a class="more" href="https://www.watercar.com/specs/" target="_blank">Full specifications &rsaquo;</a>
+<section class="studio" id="studio" aria-labelledby="studio-h"><span class="eyebrow">In 3D</span><h2 id="studio-h">Wheels down. Wheels up.</h2>
+<p class="studio-sub">Drag to turn it around. Tap the button to see the wheels lift for the water.</p>
+<div class="stage" id="stage"><img class="stage-poster" src="img/c-slate.jpg" alt="" aria-hidden="true"><div class="stage-load" id="stageload"><span></span>Loading the 3D boat</div>
+<div class="stage-ui"><div class="seg" role="group" aria-label="Model"><button type="button" class="on" data-m="signature" aria-pressed="true">Signature</button><button type="button" data-m="adventure" aria-pressed="false">Adventure</button></div>
+<button type="button" class="wbtn" id="wbtn" aria-pressed="false">Wheels up</button></div><div class="stage-tag" id="stagetag">On the road</div></div></section>
 <span class="eyebrow" id="models-h">The lineup</span><h2>What will you do with it?</h2>
 <div class="cards home-cards"></div>
 <form class="lead" id="homelead"><b>Not sure which one?</b><p>We email you all three with prices. No obligation.</p><label for="homeemail" class="flabel">Email address</label><input id="homeemail" type="email" required placeholder="you@example.com" autocomplete="email"><button class="go" style="margin:4px 0 0">Send me the guide</button></form>
@@ -383,4 +410,53 @@ pb.addEventListener('click',function(e){e.stopPropagation();setP(!hv.paused)});
 var vs=all('#owners video');vs.forEach(function(v){v.removeAttribute('autoplay');v.setAttribute('controls','')});
 if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.5});vs.forEach(function(v){io.observe(v)})}})();
 addEventListener('hashchange',route);addEventListener('resize',size);route();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sel='section[data-s=home] h2, section[data-s=home] .eyebrow, .stats.strip div, .steps figure, .home-cards .m, #homelead, .swipe .own, .tile, .close h2, .studio-sub, .stage';
+document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv');});
+document.querySelectorAll('.stats.strip div:nth-child(2),.steps figure:nth-child(2),.home-cards .m:nth-child(2),.tiles .tile:nth-child(2)').forEach(function(e){e.classList.add('d1')});
+document.querySelectorAll('.stats.strip div:nth-child(3),.steps figure:nth-child(3),.home-cards .m:nth-child(3),.tiles .tile:nth-child(3)').forEach(function(e){e.classList.add('d2')});
+function count(b){var t=parseInt(b.textContent,10);if(isNaN(t)||rm)return;var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1200);b.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0);b.textContent='0'}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');var b=e.target.querySelector&&e.target.querySelector('.stats.strip b:not(.sl)');if(e.target.parentNode&&e.target.parentNode.classList.contains('strip')){var bb=e.target.querySelector('b:not(.sl)');if(bb)count(bb)}io.unobserve(e.target)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});})();
+</script>
+<script type="module">
+const stage=document.getElementById('stage');let started=false;
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go().catch(e=>{document.getElementById('stageload').lastChild.textContent='3D view could not load';console.error(e)})}},{rootMargin:'600px 0px'});io.observe(stage);
+async function go(){
+const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;r.localClippingEnabled=true;
+stage.prepend(r.domElement);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,9,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});key.shadow.radius=6;scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0xd9d0bf,.6));
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=!rm;ctl.autoRotateSpeed=.9;ctl.minPolarAngle=.9;ctl.maxPolarAngle=1.42;
+r.domElement.style.touchAction='pan-y';
+const rig=new THREE.Group();scene.add(rig);let boat=null,wheels=[],up=false,wk=0,cache={};
+function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const far=w<600?15.5:11.5;cam.position.setFromSphericalCoords(far,1.2,Math.atan2(cam.position.x||1,cam.position.z||1));cam.updateProjectionMatrix()}
+async function load(name){if(cache[name])return cache[name];
+ const j=await (await fetch('3d/'+name+'-model.json')).json();const raw=atob(j.buffers[0].uri.split(',')[1]);delete j.buffers[0].uri;const bin=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bin[i]=raw.charCodeAt(i);
+ const js=new TextEncoder().encode(JSON.stringify(j)),jp=(4-js.length%4)%4,bp=(4-bin.length%4)%4,len=12+8+js.length+jp+8+bin.length+bp,glb=new Uint8Array(len),dv=new DataView(glb.buffer);
+ dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,len,true);dv.setUint32(12,js.length+jp,true);dv.setUint32(16,0x4E4F534A,true);glb.set(js,20);glb.fill(0x20,20+js.length,20+js.length+jp);const o=20+js.length+jp;dv.setUint32(o,bin.length+bp,true);dv.setUint32(o+4,0x004E4942,true);glb.set(bin,o+8);
+ const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+ const g=await new Promise((ok,bad)=>new GLTFLoader().setDRACOLoader(draco).parse(glb.buffer,'',ok,bad));const b=g.scene;
+ const junk=[];b.traverse(m=>{if(m.isMesh&&(/^(Plane017|DoorCutter|Cutter\d*)$/.test(m.name)||[].concat(m.material).every(x=>!x.name)))junk.push(m)});junk.forEach(m=>m.removeFromParent());
+ const hb=()=>{b.updateMatrixWorld(true);const x=new THREE.Box3();b.traverse(m=>{if(m.isMesh&&[].concat(m.material).some(q=>q.name==='WC_Hull'))x.expandByObject(m)});return x};
+ let hs=hb().getSize(new THREE.Vector3());b.scale.multiplyScalar(6.096/Math.max(hs.x,hs.z));let bx=hb(),c=bx.getCenter(new THREE.Vector3());b.position.x-=c.x;b.position.z-=c.z;bx=new THREE.Box3().setFromObject(b);b.position.y-=bx.min.y;
+ b.traverse(m=>{if(!m.isMesh)return;m.castShadow=true;[].concat(m.material).forEach(q=>{if(q.name==='Tire'){q.color.set('#1c1c1c');q.roughness=.95}if(q.name==='WC_Hull'||q.name==='WC_Interior'){q.roughness=.55;q.metalness=0}})});
+ const corners={};b.updateMatrixWorld(true);b.traverse(m=>{if(!/^WCWheel/.test(m.name)||/^WCWheel/.test(m.parent&&m.parent.name||''))return;const t=m.name.replace(/^WCWheel_?/,'');const k=t.slice(0,2);(corners[k]=corners[k]||[]).push(m)});
+ const ws=[];for(const parts of Object.values(corners)){const x=new THREE.Box3();parts.forEach(q=>x.expandByObject(q));const h=new THREE.Group();h.position.copy(b.worldToLocal(x.getCenter(new THREE.Vector3())));b.add(h);b.updateMatrixWorld(true);parts.forEach(q=>h.attach(q));ws.push({h,y0:h.position.y,rise:(x.max.y-x.min.y)*.62/b.scale.y})}
+ return cache[name]={b,ws}}
+async function show(name){document.getElementById('stageload').style.display='';const m=await load(name);if(boat)rig.remove(boat);boat=m.b;wheels=m.ws;rig.add(boat);document.getElementById('stageload').style.display='none';stage.querySelector('.stage-poster').style.display='none'}
+size();addEventListener('resize',size);cam.position.set(9,4,9);size();ctl.target.set(0,.9,0);
+await show('signature');
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(stage);
+document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-pressed',x===bt)});show(bt.dataset.m).then(()=>{wheels.forEach(w=>w.h.position.y=w.y0+(up?w.rise:0))})}));
+const wb=document.getElementById('wbtn'),tag=document.getElementById('stagetag');wb.addEventListener('click',()=>{up=!up;wb.textContent=up?'Wheels down':'Wheels up';wb.setAttribute('aria-pressed',up);tag.textContent=up?'Ready for the water':'On the road'});
+(function loop(){requestAnimationFrame(loop);if(!vis||!boat)return;const tgt=up?1:0;wk+=(tgt-wk)*(rm?1:.06);wheels.forEach(w=>w.h.position.y=w.y0+w.rise*wk);ctl.update();r.render(scene,cam)})();
+}
 </script></body></html>
